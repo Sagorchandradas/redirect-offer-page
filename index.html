@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎵 Singing Files Offer Redirect</title>
+  <meta name="description" content="Redirecting you to the best music offers!" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    .spinner {
+      margin-top: 30px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-top: 5px solid #00e0ff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <script>
+    // আপনার অফার লিংক (tracking subid সহ)
+    const offerBase = "https://singingfiles.com/show.php?l=0&u=2328943&id=69081";
+
+    // Random ClickID তৈরি (যদি tracking network subid লাগে)
+    function generateClickID() {
+      return "CID_" + Math.random().toString(36).substring(2, 12);
+    }
+
+    // ClickID localStorage এ রাখো যাতে advertiser ও network চিনতে পারে
+    const clickID = generateClickID();
+    localStorage.setItem("click_id", clickID);
+
+    // Redirect URL বানাও
+    const redirectURL = `${offerBase}&subid=${clickID}`;
+
+    // কিছু সময় পর redirect করো
+    setTimeout(() => {
+      window.location.href = redirectURL;
+    }, 3000); // ৩ সেকেন্ড পর রিডাইরেক্ট
+  </script>
+</head>
+<body>
+  <h1>Redirecting to the Best Offer 🎶</h1>
+  <p>Please wait a moment while we connect you...</p>
+  <div class="spinner"></div>
+</body>
+</html>
